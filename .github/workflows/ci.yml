@@ -14,9 +14,10 @@ jobs:
     steps:
       - uses: Homebrew/actions/setup-homebrew@main
       - uses: actions/checkout@v4
-      - name: Tap this checkout
+      - name: Trust the tap
         run: |
-          brew tap mgreer/bullet-farm "$GITHUB_WORKSPACE"
+          # setup-homebrew has already tapped this repo, linked to the checkout
+          brew --repository mgreer/bullet-farm
           brew trust mgreer/bullet-farm
       - name: Audit
         run: brew audit --strict --online mgreer/bullet-farm/bullet-farm
