@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    runs-on: macos-latest
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@master
+      - uses: actions/checkout@v4
+      - name: Tap this checkout
+        run: |
+          brew tap mgreer/bullet-farm "$GITHUB_WORKSPACE"
+          brew trust mgreer/bullet-farm
+      - name: Audit
+        run: brew audit --strict --online mgreer/bullet-farm/bullet-farm
+      - name: Install
+        run: brew install mgreer/bullet-farm/bullet-farm
+      - name: Test
+        run: brew test mgreer/bullet-farm/bullet-farm
